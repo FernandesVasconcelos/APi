@@ -118,3 +118,20 @@ export async function cadastrarPagina (req: Request, res: Response) {
   res.render("cadastrar");
 
 }
+
+export async function cadastrarForm (req: Request<{}, {}, { titulo: string, descricao: string, prioridade: "alta" | "media" | "baixa" }>, res: Response) {
+  try {
+    const { titulo, descricao, prioridade } = req.body;
+    
+    if(!titulo) {
+      res.render( "erro", { mensagem: "Dados inválidos para o título." })
+      return;
+    }
+
+    await TarefaModel.criar({ titulo, descricao, prioridade});
+    res.redirect("/pagina/tarefas");
+  }
+  catch {
+    res.render("erro", {mensagem: "Erro interno no salvamento."})
+  }
+}

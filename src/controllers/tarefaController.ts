@@ -95,3 +95,20 @@ export async function listarPagina (req: Request, res: Response) {
     res.render("erro", {mensagem: "Erro ao carregar página."})
   }
 }
+
+export async function detalhePagina (req: Request<{id: string}, {}, {}>, res: Response) {
+  try {
+    const id = parseInt(req.params.id);
+    const tarefa = await TarefaModel.buscarPorId(id)
+
+    if (!tarefa) {
+      res.render("erro", { mensagem: "Tarefa não encontrada" })
+      return;
+    }
+
+    res.render("detalhe", { tarefa });
+  }
+  catch {
+    res.render("erro", { mensagem: "Erro interno ao carregar tarefa" })
+  }
+}

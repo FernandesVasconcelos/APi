@@ -24,3 +24,19 @@ export async function criar(req: Request, res: Response) {
     res.status(201).json({ sucesso: true, dados: nova });
   } catch { res.status(500).json({ sucesso: false, erro: 'Erro interno' }); }
 }
+
+export async function buscarPorId(req: Request, res: Response) {
+  try { 
+    const id = parseInt(req.params.id);
+    const tarefa = await TarefaModel.buscarPorId(id);
+
+    if (!tarefa) {
+      res.status(404).json({ sucesso: false, erro: "Tarefa não conseguiu ser encontrada"})
+      return;
+    }
+    res.json({ sucesso: true, dados: tarefa})
+  }
+  catch {
+    res.status(500).json({sucesso: false, erro: "Erro interno do servidor"})
+    }
+}

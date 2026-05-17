@@ -40,3 +40,31 @@ export async function buscarPorId(req: Request<{},{},{},FiltroQuery>, res: Respo
     res.status(500).json({sucesso: false, erro: "Erro interno do servidor"})
     }
 }
+
+export async function atualizar (req: Request<{id: string},{},{titulo?: string; descricao?: string; prioridade?: "alta" | "media" | "baixa"; concluida?: boolean},FiltroQuery>, res: Response) {
+  try {
+    const id = parseInt(req.params.id);
+    const {titulo, descricao, prioridade, concluida} = req.body
+
+    if (prioridade && !["alta", "media", "baixa"].includes(prioridade)) {
+      res.status(404).json({ sucesso: false, erro: "Prioridade inválida"})
+      return;
+    }
+
+    const dadosParaAtualizar: Partial<Tarefa> = {};
+    if (titulo !== undefined) dadosParaAtualizar.titulo = titulo;
+    if (descricao !== undefined) dadosParaAtualizar.descricao = descricao;
+    if (prioridade !== undefined) dadosParaAtualizar.prioridade = prioridade;
+    if (concluida !== undefined) dadosParaAtualizar.concluida = concluida;
+
+    const tarefaAtualizada = await TarefaModel.atualizar(id, dadosParaAtualizar);
+
+    if (!tarefaAtualizada) {
+      res.status(404).json({ sucesso: false, erro: "Não foi possível encontrar as propriedades da sua tarefa."})
+      return;
+    }
+  }
+  catch {
+    res.status(500).json({ sucesso: false, erro: "Erro interno no servidor"});
+  }
+}

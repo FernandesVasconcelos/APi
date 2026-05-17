@@ -25,7 +25,7 @@ export async function criar(req: Request, res: Response) {
   } catch { res.status(500).json({ sucesso: false, erro: 'Erro interno' }); }
 }
 
-export async function buscarPorId(req: Request, res: Response) {
+export async function buscarPorId(req: Request<{},{},{},FiltroQuery>, res: Response) {
   try { 
     const id = parseInt(req.params.id);
     const tarefa = await TarefaModel.buscarPorId(id);

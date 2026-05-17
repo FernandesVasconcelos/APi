@@ -85,3 +85,13 @@ export async function remover(req: Request<{id: string}, {}, {}>, res: Response)
     res.status(500).json({ sucesso: false, erro: "Erro interno no servidor"});
   }
 }
+
+export async function listarPagina (req: Request, res: Response) {
+  try{
+    const tarefas = await TarefaModel.listarTodas();
+    res.render("tarefas", { tarefas })
+  }
+  catch {
+    res.render("erro", {mensagem: "Erro ao carregar página."})
+  }
+}

@@ -135,3 +135,20 @@ export async function cadastrarForm (req: Request<{}, {}, { titulo: string, desc
     res.render("erro", {mensagem: "Erro interno no salvamento."})
   }
 }
+
+export async function concluirForm (req: Request<{ id: string }, {}, {}>, res: Response) {
+  try{
+    const id = parseInt(req.params.id);
+    const atualizada = await TarefaModel.alternarConclusao(id);
+    
+    if (!atualizada) {
+      res.render("erro", {mensagem: "Não foi possível encontrar sua tarefa."})
+      return;
+    }
+
+    res.redirect("/pagina/tarefas");
+  }
+  catch {
+    res.render("erro", { mensagem: "Erro interno na mudança de status." })
+  }
+}

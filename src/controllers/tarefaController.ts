@@ -68,3 +68,20 @@ export async function atualizar (req: Request<{id: string},{},{titulo?: string; 
     res.status(500).json({ sucesso: false, erro: "Erro interno no servidor"});
   }
 }
+
+export async function remover(req: Request<{id: string}, {}, {}>, res: Response) {
+  try{
+    const id = parseInt(req.params.id);
+    const removida = await TarefaModel.remover(id);
+
+    if (!removida) {
+      res.status(404).json({sucesso: false, erro: "Não foi possível encontrar a tarefa."});
+      return;
+    }
+
+    res.status(204).send();
+  }
+  catch {
+    res.status(500).json({ sucesso: false, erro: "Erro interno no servidor"});
+  }
+}

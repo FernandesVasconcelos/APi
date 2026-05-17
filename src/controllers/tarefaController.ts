@@ -152,3 +152,19 @@ export async function concluirForm (req: Request<{ id: string }, {}, {}>, res: R
     res.render("erro", { mensagem: "Erro interno na mudança de status." })
   }
 }
+
+export async function excluirForm (req: Request<{ id: string }, {}, {}>, res: Response) {
+  try {
+    const id = parseInt(req.params.id);
+    const removida = await TarefaModel.remover(id);
+
+    if (!removida) {
+      res.render("erro", {mensagem: "Não foi possível encontrar a sua tarefa."})
+      return;
+    }
+    res.redirect("/pagina/tarefa");
+  }
+  catch {
+    res.render("erro", {mensagem: "Erro interno na exclusão do formulário."})
+  }
+}

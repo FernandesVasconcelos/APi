@@ -112,3 +112,9 @@ export async function detalhePagina (req: Request<{id: string}, {}, {}>, res: Re
     res.render("erro", { mensagem: "Erro interno ao carregar tarefa" })
   }
 }
+
+export async function cadastrarPagina (req: Request, res: Response) {
+
+  res.render("cadastrar");
+
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas!</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <h1>Minhas Tarefas</h1>
+    
+    <a href="/pagina/cadastrar" class="btn btn-cadastrar">Nova Tarefa</a>
+
+    <div class="lista-tarefas">
+        <% if (tarefas.length === 0) { %>
+            <p>Nenhuma tarefa cadastrada no momento.</p>
+        <% } else { %>
+            <% tarefas.forEach(tarefa => { %>
+                <div class="tarefa-card">
+                    <div class="tarefa-info">
+                        <h3 class="<%= tarefa.concluida ? 'concluida' : '' %>">
+                            <%= tarefa.titulo %>
+                        </h3>
+                        <span class="badge <%= tarefa.prioridade %>">
+                            Prioridade: <%= tarefa.prioridade.toUpperCase() %>
+                        </span>
+                    </div>
+                    
+                    <div class="tarefa-acoes">
+                        <a href="/pagina/tarefas/<%= tarefa.id %>" class="btn">Detalhes</a>
+
+                        <form action="/tarefas/<%= tarefa.id %>/concluir" method="POST">
+                            <button type="submit" class="btn <%= tarefa.concluida ? 'btn-pendente' : 'btn-concluir' %>">
+                                <%= tarefa.concluida ? 'Reabrir' : 'Concluir' %>
+                            </button>
+                        </form>
+
+                        <form action="/tarefas/<%= tarefa.id %>/excluir" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa?');">
+                            <button type="submit" class="btn btn-excluir">Excluir</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+
+</body>
+</html>

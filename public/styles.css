@@ -89,3 +89,33 @@ h1 {
 form {
     display: inline;
 }
+
+.btn-salvar {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}

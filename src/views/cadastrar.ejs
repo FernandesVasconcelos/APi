@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas! - Cadastrar</title>
+    <link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+
+    <div class="card">
+        <h1>Cadastrar Nova Tarefa</h1>
+
+        <form action="/tarefas/cadastrar" method="POST">
+            
+            <div class="form-group">
+                <label for="titulo">Título da Tarefa *</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Ex: Fazer a atividade de Alex..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição (Opcional)</label>
+                <textarea id="descricao" name="descricao" placeholder="Detalhes sobre a tarefa."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="prioridade">Prioridade</label>
+                <select id="prioridade" name="prioridade">
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-salvar">Salvar Tarefa</button>
+                <a href="/pagina/tarefas" class="btn btn-cancelar">Voltar</a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

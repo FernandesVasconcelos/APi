@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas! - Detalhes de: <%= tarefa.titulo %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <h1><%= tarefa.titulo %></h1>
+            <span class="status-badge <%= tarefa.concluida ? 'status-concluida' : 'status-pendente' %>">
+                <%= tarefa.concluida ? 'CONCLUÍDA' : 'PENDENTE' %>
+            </span>
+        </div>
+
+        <div class="info-section">
+            <span class="info-label">Descrição</span>
+            <div class="info-value <%= tarefa.descricao ? 'descricao-box' : '' %>">
+                <%= tarefa.descricao || "Nenhuma descrição fornecida para esta tarefa." %>
+            </div>
+        </div>
+
+        <div class="meta-info">
+            <div>
+                <span class="info-label">Prioridade</span>
+                <span class="info-value"><%= tarefa.prioridade.toUpperCase() %></span>
+            </div>
+            <div>
+                <span class="info-label">Criada em</span>
+                <span class="info-value">
+                    <%= new Date(tarefa.dataCriacao).toLocaleDateString('pt-BR') %> 
+                    às <%= new Date(tarefa.dataCriacao).toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) %>
+                </span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="/pagina/tarefas" class="btn btn-voltar">Voltar</a>
+
+            <form action="/tarefas/<%= tarefa.id %>/concluir" method="POST">
+                <button type="submit" class="btn <%= tarefa.concluida ? 'btn-reabrir' : 'btn-concluir' %>">
+                    <%= tarefa.concluida ? 'Marcar como Pendente' : 'Marcar como Concluída' %>
+                </button>
+            </form>
+
+            <form action="/tarefas/<%= tarefa.id %>/excluir" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa permanentemente?');">
+                <button type="submit" class="btn btn-excluir">Excluir</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
